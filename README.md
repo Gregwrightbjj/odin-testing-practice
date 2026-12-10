@@ -1,1 +1,78 @@
-# odin-testing-practice
+# Odin Testing Practice
+
+This project teaches you how to write a test before you write the code that passes it. A **unit test** gives a small piece of code a known input and checks its answer. In this project, that means asking a function to capitalize a word, reverse text, calculate a number, shift letters, or summarize a list. [The Odin Project assignment](https://www.theodinproject.com/lessons/node-path-javascript-testing-practice)
+
+## Start here
+
+Use a terminal with Node.js and npm installed. If you already cloned the repo, enter its folder and start with the `pwd` check. If you’re downloading a fresh copy, open a terminal in the folder where you want to keep it and run these two commands.
+
+~~~bash
+# Download the project. Expect a new folder named odin-testing-practice.
+git clone https://github.com/Gregwrightbjj/odin-testing-practice.git
+
+# Enter the folder that contains package.json and the test files.
+cd odin-testing-practice
+~~~
+
+~~~bash
+# Confirm the current path ends in odin-testing-practice.
+pwd
+
+# Install the exact versions in package-lock.json. Expect node_modules/ to appear.
+npm ci
+
+# Run the complete suite with Jest. Expect 1 test suite and 16 tests to pass.
+npm test
+
+# Run only the cipher group. Expect 5 passed and 11 skipped by the filter.
+npm test -- -t caesarCipher
+~~~
+
+`npm test` reads the `test` shortcut in `package.json` and runs **Jest**, the tool that finds and runs the tests. A **test suite** here is one test file. The filtered command passes `-t caesarCipher` to Jest and runs only the group whose name matches. The other tests are skipped for that run. Running the full command again checks all 16.
+
+**Babel** helps Jest read the project’s `import` and `export` syntax during testing. This project runs in the terminal, so the setup needs Jest and Babel. Webpack is the tool used in other projects to bundle files for a browser.
+
+## Follow one test from failure to success
+
+Here is the first check in `exercises.test.js`.
+
+~~~javascript
+test("capitalizes the first character", () => {
+  // Call the function with "hello". Check that it returns exactly "Hello".
+  expect(capitalize("hello")).toBe("Hello");
+});
+~~~
+
+The first time through, the function was a **stub**, a temporary stand-in that returned `undefined`. That result means the function had no answer to give the caller yet. Jest ran the test and showed both values.
+
+~~~text
+Input: "hello" → temporary function returns undefined → test fails
+Input: "hello" → finished function returns "Hello"    → test passes
+~~~
+
+**How to read it.** Both rows use the same input and check for the same answer. The top row shows **Expected: "Hello"** and **Received: undefined**. The bottom row shows what happens after the function capitalizes the first character and leaves the other characters as typed. If you tidy the passing code, run the same test again to check that it still works. That cycle is called **test-driven development**, or **TDD**.
+
+## What the 16 tests cover
+
+| Exercise | Tests | What to look for |
+| --- | ---: | --- |
+| `capitalize` | 3 | `"hELLo"` becomes `"HELLo"`, and an empty string stays empty. |
+| `reverseString` | 2 | `"abc!"` becomes `"!cba"` because every character moves. |
+| `calculator` | 4 | The four methods add, subtract, divide, and multiply. Argument order matters. `subtract(2, 5)` gives `-3`. |
+| `caesarCipher` | 5 | A shift of 3 turns `"xyz"` into `"abc"`. The tests also check uppercase and lowercase, punctuation and digits, backward shifts, and shifts over 26. |
+| `analyzeArray` | 2 | The list `[1, 8, 3, 4, 2, 6]` adds up to 24, so the average is 24 ÷ 6 = 4. It also returns the minimum 1, maximum 8, and length 6. |
+
+`toBe()` checks an exact value such as `"Hello"`. The array exercise returns an object with four fields. Its test uses `toEqual()` to compare what’s inside that object.
+
+## Which file do I open?
+
+| File | What it does |
+| --- | --- |
+| `exercises.js` | Holds the code for all five exercises. Open it to see how an answer is calculated. |
+| `exercises.test.js` | Holds the inputs and expected results. Start here when Jest reports a failing test. |
+| `babel.config.js` | Tells Babel to target the Node.js version running the tests. |
+| `package.json` | Names the project, lists the testing tools, and defines the `test` shortcut. |
+| `package-lock.json` | Records the exact package versions so another person can repeat the install. |
+| `.gitignore` | Tells Git to skip generated folders such as `node_modules/`. npm can recreate that folder. |
+
+If Jest reports **Expected** and **Received**, look at the test name and follow the input through the corresponding function. If Jest says it found no tests, confirm the terminal is in this repo and `exercises.test.js` is saved. If Jest stops on an `import` line, check that `package.json` declares `"type": "module"`, `babel.config.js` is beside it, and the dependencies installed successfully.
