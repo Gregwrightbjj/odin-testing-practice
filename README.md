@@ -4,6 +4,16 @@ This project teaches you how to write a test before you write the code that pass
 
 ## Visual walkthrough
 
+```mermaid
+flowchart LR
+  A["Test asks capitalize for hello"] --> B["Stub returns undefined"]
+  B --> C["Jest expects Hello and reports a failure"]
+  C --> D["Implement capitalize, then rerun"]
+  D --> E["Function returns Hello and Jest passes"]
+```
+
+**How to read it.** Start with the test’s expected answer, then follow what the function returns before and after it’s implemented.
+
 Follow the `capitalize` test from its first failure to a passing result. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-testing-practice.md)
 
 ## Start here
