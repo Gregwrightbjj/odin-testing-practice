@@ -68,6 +68,8 @@ Input: "hello" → finished function returns "Hello"    → test passes
 
 **How to read it.** Both rows use the same input and check for the same answer. The top row shows **Expected: "Hello"** and **Received: undefined**. The bottom row shows what happens after the function capitalizes the first character and leaves the other characters as typed. If you tidy the passing code, run the same test again to check that it still works. That cycle is called **test-driven development**, or **TDD**.
 
+**What you just did.** You asked Jest the same question before and after writing the function. First it expected `Hello` and got `undefined`. After you added the behavior, it got `Hello`. The changed result shows exactly what your fix supplied.
+
 ## What the 16 tests cover
 
 | Exercise | Tests | What to look for |
@@ -79,6 +81,15 @@ Input: "hello" → finished function returns "Hello"    → test passes
 | `analyzeArray` | 2 | The list `[1, 8, 3, 4, 2, 6]` adds up to 24, so the average is 24 ÷ 6 = 4. It also returns the minimum 1, maximum 8, and length 6. |
 
 `toBe()` checks an exact value such as `"Hello"`. The array exercise returns an object with four fields. Its test uses `toEqual()` to compare what’s inside that object.
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| `capitalize` gets `undefined` when Jest expects `Hello`. | Jest reached the function, but the function did not give back the expected value. | Check its `return`. Run the same case again so you can compare the answer before and after. |
+| Some tests are marked skipped after a filtered run. | A filter chooses which cases Jest runs. | Use the full-suite command in the guide to check all 16 cases together. |
+
+**How to read it.** Read the test name and the expected and received values. They tell you the question Jest asked and the answer your function gave.
 
 ## Which file do I open?
 
