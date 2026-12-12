@@ -1,4 +1,4 @@
-# Odin Testing Practice
+# Project 13 · Odin Testing Practice
 
 This project teaches you how to write a test before you write the code that passes it. A **unit test** gives a small piece of code a known input and checks its answer. In this project, that means asking a function to capitalize a word, reverse text, calculate a number, shift letters, or summarize a list. [The Odin Project assignment](https://www.theodinproject.com/lessons/node-path-javascript-testing-practice)
 
@@ -17,6 +17,8 @@ flowchart LR
 Follow the `capitalize` test from its first failure to a passing result. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-testing-practice.md)
 
 ## Start here
+
+This project uses a small Jest and Babel setup based on the Testing Basics exercise. Jest runs the checks in your terminal, and Babel handles this project’s `import` and `export` syntax. The Webpack starter is for browser apps with a preview and build step.
 
 Use a terminal with Node.js and npm installed. If you already cloned the repo, enter its folder and start with the `pwd` check. If you’re downloading a fresh copy, open a terminal in the folder where you want to keep it and run these two commands.
 
