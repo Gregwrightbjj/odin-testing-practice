@@ -30,6 +30,8 @@ git clone https://github.com/Gregwrightbjj/odin-testing-practice.git
 cd odin-testing-practice
 ~~~
 
+**What these commands do.** Git downloads the repository and its history into `odin-testing-practice`. The folder changes put the following project commands inside the clone.
+
 ~~~bash
 # Confirm the current path ends in odin-testing-practice.
 pwd
@@ -43,6 +45,8 @@ npm test
 # Run only the cipher group. Expect 5 passed and 11 skipped by the filter.
 npm test -- -t caesarCipher
 ~~~
+
+**What these commands do.** npm installs the versions recorded in the lockfile into node_modules. Jest runs the selected tests and reports which checks passed or failed. The printed path confirms which folder the following commands use.
 
 `npm test` reads the `test` shortcut in `package.json` and runs **Jest**, the tool that finds and runs the tests. A **test suite** here is one test file. The filtered command passes `-t caesarCipher` to Jest and runs only the group whose name matches. The other tests are skipped for that run. Running the full command again checks all 16.
 
@@ -59,6 +63,8 @@ test("capitalizes the first character", () => {
 });
 ~~~
 
+**What this code does.** Jest calls capitalize with hello and compares what it returns with Hello. This checks the function through its public input and output.
+
 The first time through, the function was a **stub**, a temporary stand-in that returned `undefined`. That result means the function had no answer to give the caller yet. Jest ran the test and showed both values.
 
 ~~~text
@@ -69,6 +75,17 @@ Input: "hello" → finished function returns "Hello"    → test passes
 **How to read it.** Both rows use the same input and check for the same answer. The top row shows **Expected: "Hello"** and **Received: undefined**. The bottom row shows what happens after the function capitalizes the first character and leaves the other characters as typed. If you tidy the passing code, run the same test again to check that it still works. That cycle is called **test-driven development**, or **TDD**.
 
 **What you just did.** You asked Jest the same question before and after writing the function. First it expected `Hello` and got `undefined`. After you added the behavior, it got `Hello`. The changed result shows exactly what your fix supplied.
+
+**Why Odin tests the public function.** Call `caesarCipher("xyz", 3)` and expect `abc`. That tests the job the rest of the program cares about, including wrapping past the end of the alphabet. The function can use a private helper to shift a letter. A public test can still pass if you change how that helper works, as long as the returned answer stays right. The separate cases for capital letters and punctuation test two more promises callers rely on.
+
+```mermaid
+flowchart LR
+  X["Start · x"] -->|step 1| Y["y"]
+  Y -->|step 2| Z["z"]
+  Z -->|step 3 · wrap to the start| A["a"]
+```
+
+**How to read it.** Start at `x` and count three arrows. The third goes from `z` back to `a`. Apply the same shift starting at `y` and `z`, and the three output letters are `"abc"`.
 
 ## What the 16 tests cover
 
@@ -81,6 +98,8 @@ Input: "hello" → finished function returns "Hello"    → test passes
 | `analyzeArray` | 2 | The list `[1, 8, 3, 4, 2, 6]` adds up to 24, so the average is 24 ÷ 6 = 4. It also returns the minimum 1, maximum 8, and length 6. |
 
 `toBe()` checks an exact value such as `"Hello"`. The array exercise returns an object with four fields. Its test uses `toEqual()` to compare what’s inside that object.
+
+**Follow one example.** Read `expect(capitalize("hello")).toBe("Hello")` from the inside out. Jest first runs `capitalize("hello")` and gets back its value. Then `toBe` compares that value with `Hello`. If the report says **Received: undefined**, Jest reached the function and got no returned value. Follow the function to its `return` next.
 
 ## If you get stuck
 
