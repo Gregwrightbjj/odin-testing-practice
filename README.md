@@ -122,3 +122,7 @@ flowchart LR
 | `.gitignore` | Tells Git to skip generated folders such as `node_modules/`. npm can recreate that folder. |
 
 If Jest reports **Expected** and **Received**, look at the test name and follow the input through the corresponding function. If Jest says it found no tests, confirm the terminal is in this repo and `exercises.test.js` is saved. If Jest stops on an `import` line, check that `package.json` declares `"type": "module"`, `babel.config.js` is beside it, and the dependencies installed successfully.
+
+## What you just did
+
+You wrote your own expected answers and let Jest check them. The early `capitalize("hello")` test caught an unfinished function. The same test later received `Hello` and passed. The cipher check for `xyz → abc` also caught whether the code wraps around the end of the alphabet.
